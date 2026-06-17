@@ -7,7 +7,6 @@ class AuthResult {
   final String name;
   final String email;
   final String phone;
-  final String? specialty;
 
   const AuthResult({
     required this.token,
@@ -15,7 +14,6 @@ class AuthResult {
     required this.name,
     required this.email,
     required this.phone,
-    this.specialty,
   });
 }
 
@@ -42,7 +40,6 @@ class AuthApi {
     required String email,
     required String phone,
     required String password,
-    String? specialty,
   }) async {
     final response = await apiClient.post(
       role == AccountRole.artisan ? '/auth/register/tasker' : '/auth/register/user',
@@ -53,8 +50,6 @@ class AuthApi {
         'phone': phone,
         'phoneNumber': phone,
         'password': password,
-        if (specialty != null && specialty.trim().isNotEmpty)
-          'specialty': specialty.trim(),
       },
     );
 
@@ -64,7 +59,6 @@ class AuthApi {
       fallbackEmail: email,
       fallbackPhone: phone,
       fallbackRole: role,
-      fallbackSpecialty: specialty,
     );
   }
 
@@ -74,7 +68,6 @@ class AuthApi {
     required String fallbackEmail,
     String? fallbackPhone,
     required AccountRole fallbackRole,
-    String? fallbackSpecialty,
   }) {
     final root = response is Map ? response : <dynamic, dynamic>{};
     final data = unwrapApiData(response);
@@ -118,8 +111,6 @@ class AuthApi {
       phone: readString(user, const ['phone', 'phoneNumber', 'mobile']) ??
           fallbackPhone ??
           '',
-      specialty: readString(user, const ['specialty', 'profession']) ??
-          fallbackSpecialty,
     );
   }
 }

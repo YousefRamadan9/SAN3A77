@@ -44,8 +44,8 @@ class BookingStore extends ChangeNotifier {
             paymentLabel: 'Ø¨Ø·Ø§Ù‚Ø© Ø¨Ù†ÙƒÙŠØ© **** 4242',
             note: 'ÙØ­Øµ ØªØ³Ø±ÙŠØ¨ Ø¨Ø³ÙŠØ· ÙÙŠ Ø§Ù„Ø­Ù…Ø§Ù… Ø§Ù„Ø±Ø¦ÙŠØ³ÙŠ',
             status: 'Ù‚Ø§Ø¯Ù…',
-            statusColor: Color(0xFF1565C0),
-            accentColor: Color(0xFF1565C0),
+            statusColor: const Color(0xFF1565C0),
+            accentColor: const Color(0xFF1565C0),
             createdAt: DateTime(2026, 6, 14, 9, 0),
           ),
           BookingRecord(
@@ -57,8 +57,8 @@ class BookingStore extends ChangeNotifier {
             paymentLabel: 'Ø§Ù„Ø¯ÙØ¹ Ø¹Ù†Ø¯ Ø§Ù„Ø§Ø³ØªÙ„Ø§Ù…',
             note: 'ØªÙ†Ø¸ÙŠÙ Ø¹Ù…ÙŠÙ‚ Ù„Ù„Ù…Ø·Ø¨Ø® ÙˆØ§Ù„Ø­Ù…Ø§Ù…ÙŠÙ†',
             status: 'Ù…ÙƒØªÙ…Ù„',
-            statusColor: Color(0xFF2E7D32),
-            accentColor: Color(0xFF2E7D32),
+            statusColor: const Color(0xFF2E7D32),
+            accentColor: const Color(0xFF2E7D32),
             createdAt: DateTime(2026, 6, 13, 18, 30),
           ),
           BookingRecord(
@@ -70,8 +70,8 @@ class BookingStore extends ChangeNotifier {
             paymentLabel: 'Ø¨Ø·Ø§Ù‚Ø© Ø¨Ù†ÙƒÙŠØ© **** 4242',
             note: 'ØµÙŠØ§Ù†Ø© ÙˆØ­Ø¯ØªÙŠ ØªÙƒÙŠÙŠÙ Ù‚Ø¨Ù„ Ø§Ù„ØµÙŠÙ',
             status: 'Ù‚ÙŠØ¯ Ø§Ù„ØªØ£ÙƒÙŠØ¯',
-            statusColor: Color(0xFFE65100),
-            accentColor: Color(0xFF00838F),
+            statusColor: const Color(0xFFE65100),
+            accentColor: const Color(0xFF00838F),
             createdAt: DateTime(2026, 6, 14, 11, 15),
           ),
         ];

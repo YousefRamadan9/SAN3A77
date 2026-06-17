@@ -59,7 +59,7 @@ class _ServiceTemplateScreenState extends State<ServiceTemplateScreen> {
           Container(
             padding: const EdgeInsets.all(16),
             decoration: BoxDecoration(
-              color: widget.accentColor.withOpacity(0.12),
+              color: widget.accentColor.withValues(alpha: 0.12),
               borderRadius: BorderRadius.circular(16),
             ),
             child: Row(
@@ -135,7 +135,7 @@ class _ServiceTemplateScreenState extends State<ServiceTemplateScreen> {
                   padding: const EdgeInsets.all(12),
                   decoration: BoxDecoration(
                     color: isSelected
-                        ? widget.accentColor.withOpacity(0.08)
+                        ? widget.accentColor.withValues(alpha: 0.08)
                         : Colors.white,
                     borderRadius: BorderRadius.circular(12),
                     border: Border.all(
@@ -155,7 +155,7 @@ class _ServiceTemplateScreenState extends State<ServiceTemplateScreen> {
                           errorBuilder: (context, error, stackTrace) {
                             return CircleAvatar(
                               radius: 24,
-                              backgroundColor: widget.accentColor.withOpacity(0.15),
+                              backgroundColor: widget.accentColor.withValues(alpha: 0.15),
                               child: Icon(Icons.person, color: widget.accentColor),
                             );
                           },
@@ -210,7 +210,7 @@ class _ServiceTemplateScreenState extends State<ServiceTemplateScreen> {
               decoration: BoxDecoration(
                 color: Colors.white,
                 borderRadius: BorderRadius.circular(14),
-                border: Border.all(color: widget.accentColor.withOpacity(0.18)),
+                border: Border.all(color: widget.accentColor.withValues(alpha: 0.18)),
               ),
               child: Row(
                 children: [

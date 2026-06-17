@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../api/api_client.dart';
+import '../api/auth_api.dart';
 import 'account/account_store.dart';
 import 'main_screen.dart';
 
@@ -26,10 +28,10 @@ class _AuthScreenState extends State<AuthScreen> {
   final _phoneController = TextEditingController();
   final _passwordController = TextEditingController();
   final _confirmPasswordController = TextEditingController();
-  final _specialtyController = TextEditingController();
 
   late AuthMode _mode;
   late AccountRole _selectedRole;
+  bool _isSubmitting = false;
 
   @override
   void initState() {
@@ -45,7 +47,6 @@ class _AuthScreenState extends State<AuthScreen> {
     _phoneController.dispose();
     _passwordController.dispose();
     _confirmPasswordController.dispose();
-    _specialtyController.dispose();
     super.dispose();
   }
 
@@ -63,27 +64,54 @@ class _AuthScreenState extends State<AuthScreen> {
     });
   }
 
-  void _submit() {
+  Future<void> _submit() async {
+    if (_isSubmitting) return;
     if (!(_formKey.currentState?.validate() ?? false)) return;
 
-    final name = _mode == AuthMode.signup
-        ? _nameController.text.trim()
-        : accountStore.name;
     final email = _emailController.text.trim();
-    final phone = _mode == AuthMode.signup
-        ? _phoneController.text.trim()
-        : accountStore.phone;
-    final specialty = _selectedRole == AccountRole.artisan
-        ? _specialtyController.text.trim()
-        : null;
 
+    setState(() {
+      _isSubmitting = true;
+    });
+
+    late final AuthResult result;
+    try {
+      result = _mode == AuthMode.login
+          ? await authApi.login(
+              email: email,
+              password: _passwordController.text,
+              role: _selectedRole,
+            )
+          : await authApi.register(
+              role: _selectedRole,
+              name: _nameController.text.trim(),
+              email: email,
+              phone: _phoneController.text.trim(),
+              password: _passwordController.text,
+            );
+    } catch (error) {
+      if (!mounted) return;
+      setState(() {
+        _isSubmitting = false;
+      });
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(error.toString())),
+      );
+      return;
+    }
+
+    apiClient.setToken(result.token);
     accountStore.authenticate(
-      role: _selectedRole,
-      name: name,
-      email: email,
-      phone: phone,
-      specialty: specialty,
+      role: result.role,
+      name: result.name,
+      email: result.email,
+      phone: result.phone,
     );
+
+    if (!mounted) return;
+    setState(() {
+      _isSubmitting = false;
+    });
 
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
@@ -257,22 +285,6 @@ class _AuthScreenState extends State<AuthScreen> {
                         ),
                         const SizedBox(height: 12),
                       ],
-                      if (_selectedRole == AccountRole.artisan && !isLogin) ...[
-                        TextFormField(
-                          controller: _specialtyController,
-                          decoration: const InputDecoration(
-                            labelText: 'التخصص أو المهنة',
-                            border: OutlineInputBorder(),
-                          ),
-                          validator: (value) {
-                            if (value == null || value.trim().isEmpty) {
-                              return 'اكتب التخصص';
-                            }
-                            return null;
-                          },
-                        ),
-                        const SizedBox(height: 12),
-                      ],
                       TextFormField(
                         controller: _passwordController,
                         obscureText: true,
@@ -312,8 +324,14 @@ class _AuthScreenState extends State<AuthScreen> {
                         width: double.infinity,
                         height: 50,
                         child: FilledButton(
-                          onPressed: _submit,
-                          child: Text(isLogin ? 'تسجيل الدخول' : 'إنشاء الحساب'),
+                          onPressed: _isSubmitting ? null : _submit,
+                          child: _isSubmitting
+                              ? const SizedBox(
+                                  width: 22,
+                                  height: 22,
+                                  child: CircularProgressIndicator(strokeWidth: 2),
+                                )
+                              : Text(isLogin ? 'تسجيل الدخول' : 'إنشاء الحساب'),
                         ),
                       ),
                     ],

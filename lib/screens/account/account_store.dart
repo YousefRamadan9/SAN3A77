@@ -47,7 +47,6 @@ class AccountStore extends ChangeNotifier {
   String _name = 'أحمد محمد';
   String _email = 'ahmed@example.com';
   String _phone = '01000000000';
-  String _specialty = 'سباكة';
 
   List<AccountAddress> _addresses = const [
     AccountAddress(
@@ -96,7 +95,6 @@ class AccountStore extends ChangeNotifier {
   String get name => _name;
   String get email => _email;
   String get phone => _phone;
-  String get specialty => _specialty;
   List<AccountAddress> get addresses => List.unmodifiable(_addresses);
   List<AccountPaymentMethod> get paymentMethods => List.unmodifiable(_paymentMethods);
   String get selectedPaymentMethodId => _selectedPaymentMethodId;
@@ -109,18 +107,12 @@ class AccountStore extends ChangeNotifier {
     required String name,
     required String email,
     required String phone,
-    String? specialty,
   }) {
     _isAuthenticated = true;
     _role = role;
     _name = name.trim();
     _email = email.trim();
     _phone = phone.trim();
-
-    if (role == AccountRole.artisan && specialty != null && specialty.trim().isNotEmpty) {
-      _specialty = specialty.trim();
-    }
-
     notifyListeners();
   }
 

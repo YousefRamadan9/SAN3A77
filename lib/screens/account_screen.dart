@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../api/api_client.dart';
 import 'account/account_store.dart';
 import 'account/edit_profile_screen.dart';
 import 'account/payment_methods_screen.dart';
@@ -31,7 +32,6 @@ class AccountScreen extends StatelessWidget {
                 email: accountStore.email,
                 roleLabel: accountStore.roleLabel,
                 roleDescription: accountStore.roleDescription,
-                specialty: accountStore.specialty,
                 onLogin: () => Navigator.push(
                   context,
                   MaterialPageRoute(
@@ -47,11 +47,6 @@ class AccountScreen extends StatelessWidget {
               ),
               const SizedBox(height: 16),
               if (accountStore.isAuthenticated) ...[
-                _RoleSwitcher(
-                  selectedRole: accountStore.role,
-                  onChanged: accountStore.switchRole,
-                ),
-                const SizedBox(height: 16),
                 if (accountStore.role == AccountRole.artisan)
                   _AccountTile(
                     icon: Icons.assignment_outlined,
@@ -162,6 +157,7 @@ class AccountScreen extends StatelessWidget {
               FilledButton.tonalIcon(
                 onPressed: accountStore.isAuthenticated
                     ? () {
+                        apiClient.setToken(null);
                         accountStore.signOut();
                         Navigator.pushAndRemoveUntil(
                           context,
@@ -191,7 +187,6 @@ class _AccountHeader extends StatelessWidget {
   final String email;
   final String roleLabel;
   final String roleDescription;
-  final String specialty;
   final VoidCallback onLogin;
   final VoidCallback onSignup;
 
@@ -201,7 +196,6 @@ class _AccountHeader extends StatelessWidget {
     required this.email,
     required this.roleLabel,
     required this.roleDescription,
-    required this.specialty,
     required this.onLogin,
     required this.onSignup,
   });
@@ -242,8 +236,6 @@ class _AccountHeader extends StatelessWidget {
                         runSpacing: 8,
                         children: [
                           Chip(label: Text(roleLabel)),
-                          if (specialty.trim().isNotEmpty && roleLabel == 'حساب صنايعي')
-                            Chip(label: Text('التخصص: $specialty')),
                         ],
                       ),
                       const SizedBox(height: 8),
@@ -298,54 +290,6 @@ class _AccountHeader extends StatelessWidget {
                 ),
               ],
             ),
-    );
-  }
-}
-
-class _RoleSwitcher extends StatelessWidget {
-  final AccountRole selectedRole;
-  final ValueChanged<AccountRole> onChanged;
-
-  const _RoleSwitcher({
-    required this.selectedRole,
-    required this.onChanged,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.all(14),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: Colors.grey.shade200),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          const Text(
-            'نوع الحساب الحالي',
-            style: TextStyle(fontWeight: FontWeight.bold),
-          ),
-          const SizedBox(height: 10),
-          Wrap(
-            spacing: 10,
-            runSpacing: 10,
-            children: [
-              ChoiceChip(
-                label: const Text('مستخدم'),
-                selected: selectedRole == AccountRole.user,
-                onSelected: (_) => onChanged(AccountRole.user),
-              ),
-              ChoiceChip(
-                label: const Text('صنايعي'),
-                selected: selectedRole == AccountRole.artisan,
-                onSelected: (_) => onChanged(AccountRole.artisan),
-              ),
-            ],
-          ),
-        ],
-      ),
     );
   }
 }

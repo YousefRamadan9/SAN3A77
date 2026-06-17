@@ -492,7 +492,7 @@ class _SelectableListTile extends StatelessWidget {
     return Container(
       margin: const EdgeInsets.only(bottom: 10),
       decoration: BoxDecoration(
-        color: selected ? accentColor.withOpacity(0.08) : const Color(0xFFF8FAFD),
+        color: selected ? accentColor.withValues(alpha: 0.08) : const Color(0xFFF8FAFD),
         borderRadius: BorderRadius.circular(14),
         border: Border.all(
           color: selected ? accentColor : Colors.grey.shade200,
@@ -503,7 +503,7 @@ class _SelectableListTile extends StatelessWidget {
         onTap: onTap,
         leading: leading ??
             CircleAvatar(
-              backgroundColor: accentColor.withOpacity(0.12),
+              backgroundColor: accentColor.withValues(alpha: 0.12),
               child: Icon(Icons.location_on_outlined, color: accentColor),
             ),
         title: Text(title, style: const TextStyle(fontWeight: FontWeight.w600)),

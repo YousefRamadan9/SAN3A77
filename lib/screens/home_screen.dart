@@ -1,13 +1,14 @@
 import 'package:flutter/material.dart';
 
+import 'account/account_store.dart';
+import 'artisan_requests_screen.dart';
+import 'chatbot_screen.dart';
 import 'services/ac_screen.dart';
 import 'services/carpentry_screen.dart';
 import 'services/cleaning_screen.dart';
 import 'services/electrical_screen.dart';
 import 'services/painting_screen.dart';
 import 'services/plumbing_screen.dart';
-import 'chatbot_screen.dart';
-import 'artisan_requests_screen.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
@@ -37,7 +38,7 @@ class HomeScreen extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   const Text(
-                    'أهلاً بك في صنعة',
+                    'أهلًا بك في صنعة',
                     style: TextStyle(
                       color: Colors.white,
                       fontSize: 20,
@@ -46,7 +47,7 @@ class HomeScreen extends StatelessWidget {
                   ),
                   const SizedBox(height: 8),
                   const Text(
-                    'اختار الخدمة المناسبة ليك واضغط عليها',
+                    'اختار الخدمة المناسبة لك واضغط عليها',
                     style: TextStyle(color: Colors.white70),
                   ),
                   const SizedBox(height: 14),
@@ -69,25 +70,37 @@ class HomeScreen extends StatelessWidget {
                       style: TextStyle(fontWeight: FontWeight.w700),
                     ),
                   ),
-                  const SizedBox(height: 10),
-                  OutlinedButton.icon(
-                    onPressed: () => _open(context, const ArtisanRequestsScreen()),
-                    style: OutlinedButton.styleFrom(
-                      foregroundColor: Colors.white,
-                      side: const BorderSide(color: Colors.white70),
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 14,
-                        vertical: 12,
-                      ),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(14),
-                      ),
-                    ),
-                    icon: const Icon(Icons.assignment_outlined),
-                    label: const Text(
-                      'صفحة الصنايعي',
-                      style: TextStyle(fontWeight: FontWeight.w700),
-                    ),
+                  AnimatedBuilder(
+                    animation: accountStore,
+                    builder: (context, child) {
+                      if (!accountStore.isAuthenticated ||
+                          accountStore.role != AccountRole.artisan) {
+                        return const SizedBox.shrink();
+                      }
+
+                      return Padding(
+                        padding: const EdgeInsets.only(top: 10),
+                        child: OutlinedButton.icon(
+                          onPressed: () => _open(context, const ArtisanRequestsScreen()),
+                          style: OutlinedButton.styleFrom(
+                            foregroundColor: Colors.white,
+                            side: const BorderSide(color: Colors.white70),
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 14,
+                              vertical: 12,
+                            ),
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(14),
+                            ),
+                          ),
+                          icon: const Icon(Icons.assignment_outlined),
+                          label: const Text(
+                            'صفحة الصنايعي',
+                            style: TextStyle(fontWeight: FontWeight.w700),
+                          ),
+                        ),
+                      );
+                    },
                   ),
                 ],
               ),
